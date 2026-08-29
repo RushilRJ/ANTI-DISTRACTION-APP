@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.AntiPhone" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/focus_navy</item>
+        <item name="android:navigationBarColor">@color/focus_navy</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.AntiPhone.Lock" parent="Theme.AntiPhone">
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>
