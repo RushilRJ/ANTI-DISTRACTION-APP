@@ -1,9 +1,5 @@
 package com.antiphone.app.domain.model
 
-/**
- * Source of truth for whether apps should be blocked.
- * Sensors emit presence; the session engine (later PRs) owns transitions.
- */
 enum class SessionState {
     NeedsSetup,
     Disarmed,
@@ -17,14 +13,32 @@ enum class SessionState {
     val isBlockingActive: Boolean
         get() = this == Locked || this == EmergencyWait
 
+    val holdsFocusService: Boolean
+        get() = this == ArmedIdle ||
+            this == Locked ||
+            this == UnlockGrace ||
+            this == EmergencyWait ||
+            this == TemporaryUnlock
+
     val label: String
         get() = when (this) {
             NeedsSetup -> "Needs setup"
-            Disarmed -> "Disarmed"
-            ArmedIdle -> "Armed — waiting for device"
+            Disarmed -> "Off"
+            ArmedIdle -> "Watching"
             Locked -> "Locked"
-            UnlockGrace -> "Device dropped — holding lock"
-            EmergencyWait -> "Emergency countdown"
+            UnlockGrace -> "Holding lock"
+            EmergencyWait -> "Emergency"
+            TemporaryUnlock -> "Unlocked"
+        }
+
+    val headline: String
+        get() = when (this) {
+            NeedsSetup -> "Finish setup"
+            Disarmed -> "Watcher is off"
+            ArmedIdle -> "Waiting for you"
+            Locked -> "Focus is on"
+            UnlockGrace -> "Device dropped"
+            EmergencyWait -> "Stay on this screen"
             TemporaryUnlock -> "Temporary unlock"
         }
 }

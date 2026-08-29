@@ -1,30 +1,33 @@
 # AntiPhone
 
-Android anti-distraction app: when a paired Bluetooth device is present, selected apps are hard-blocked.
+Walk in. Focus on.
 
-This is an **Android Studio / Gradle** project. Open the folder, not a website.
+AntiPhone is an Android anti-distraction app. It watches a Bluetooth device you already own — headphones, a speaker, a car kit. When that device is present:
+
+1. A **Don’t forget** checklist appears for the room you just entered.
+2. Selected apps are **hard-blocked** until the device leaves (or you sit through a slow emergency unlock).
+
+Everything stays on the phone. No account. No network.
 
 ## Open in Android Studio
 
-1. Launch **Android Studio** (already installed at `C:\Program Files\Android\Android Studio`).
-2. **File → Open** and choose this folder:
-   `Documents\SIDE PROJECTS\ANTI-PHONE`
-3. Wait for Gradle sync.
-4. Plug in your phone (Android 12+) with USB debugging, or start an emulator.
-5. Click **Run**.
+1. **File → Open** this folder (`Documents\SIDE PROJECTS\ANTI-PHONE`).
+2. Sync Gradle, plug in an Android 12+ phone, **Run**.
 
-Command line (uses the JDK bundled with Android Studio):
+## First run
 
-```bat
-gradlew.bat assembleDebug
-```
+1. Allow notifications and Nearby devices.
+2. Turn on AntiPhone in **Accessibility**. If the switch is grey: App info → ⋮ → **Allow restricted settings**.
+3. Pick a paired Bluetooth device.
+4. Check the apps to block.
+5. Add walk-in reminders.
+6. Flip **Watch** on.
+
+Connect the device (or sit down next to the speaker). The checklist fires and blocked apps bounce Home.
+
+Settings → **Preview arrival** tests the checklist without Bluetooth.
 
 ## Requirements
 
-- Android Studio 2025.1.3 (or current)
-- Android 12+ (API 31). Companion Device Manager presence APIs start there.
-- A real paired Bluetooth device for trigger testing later. The emulator is not enough for that part.
-
-## Current slice
-
-App shell, navigation, lock/emergency preview. Bluetooth association and Accessibility blocking are next.
+- Android 12+ (API 31)
+- A real paired Bluetooth device for the trigger. The emulator is not enough for that part.

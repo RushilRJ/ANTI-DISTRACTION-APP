@@ -9,39 +9,58 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.antiphone.app.data.prefs.PrefsRepository
+import com.antiphone.app.domain.session.SessionEngine
 import com.antiphone.app.ui.emergency.EmergencyRoute
 import com.antiphone.app.ui.lock.LockRoute
 import com.antiphone.app.ui.theme.AntiPhoneTheme
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class LockActivity : ComponentActivity() {
+    @Inject lateinit var engine: SessionEngine
+    @Inject lateinit var prefs: PrefsRepository
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         onBackPressedDispatcher.addCallback(
             this,
             object : OnBackPressedCallback(true) {
-                override fun handleOnBackPressed() {
-                    // Hard lock: back does not dismiss.
-                }
+                override fun handleOnBackPressed() = Unit
             },
         )
         enableEdgeToEdge()
         val blockedLabel = intent.getStringExtra(EXTRA_BLOCKED_LABEL) ?: "This app"
         val deviceName = intent.getStringExtra(EXTRA_DEVICE_NAME) ?: "your trigger device"
         setContent {
+            val settings by prefs.settings.collectAsStateWithLifecycle(
+                com.antiphone.app.data.prefs.UserSettings(),
+            )
             var showEmergency by remember { mutableStateOf(false) }
             AntiPhoneTheme {
                 if (showEmergency) {
                     EmergencyRoute(
-                        onFinished = { finish() },
-                        onCancelled = { showEmergency = false },
+                        countdownSeconds = settings.emergencyCountdownSeconds,
+                        unlockMinutes = settings.tempUnlockMinutes,
+                        onFinished = {
+                            engine.confirmEmergency()
+                            finish()
+                        },
+                        onCancelled = {
+                            engine.cancelEmergency()
+                            showEmergency = false
+                        },
                     )
                 } else {
                     LockRoute(
                         blockedLabel = blockedLabel,
                         deviceName = deviceName,
-                        onEmergency = { showEmergency = true },
+                        onEmergency = {
+                            engine.startEmergency()
+                            showEmergency = true
+                        },
                     )
                 }
             }

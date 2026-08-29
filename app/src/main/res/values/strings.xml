@@ -1,4 +1,4 @@
 <resources>
     <string name="app_name">AntiPhone</string>
-    <string name="accessibility_service_description">AntiPhone watches which app is in front and returns you Home when a blocked app opens during a focus lock. It only reads the app package name — not screen text or keystrokes.</string>
+    <string name="accessibility_service_description">AntiPhone watches which app is in front and returns you Home when a blocked app opens during a focus lock. It only reads the app package name — never screen text or keystrokes.</string>
 </resources>
